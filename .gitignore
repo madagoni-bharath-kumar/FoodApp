@@ -1,0 +1,7 @@
+node_modules/
+dist/
+*.zip
+
+backend/config/config.env
+frontend/.env
+.env
