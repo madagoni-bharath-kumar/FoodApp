@@ -153,3 +153,54 @@ exports.addReview = catchAsync(async (req, res) => {
     restaurant,
   });
 });
+
+// To add Ai feauture for  all food items
+exports.generateAllFoodAI = catchAsync(async (req, res) => {
+  const foods = await FoodItem.find();
+
+  let updated = 0;
+  let skipped = 0;
+
+  for (const food of foods) {
+    try {
+      console.log(`Generating AI for ${food.name}...`);
+
+      const aiData = await aiService.generateDishDescription({
+        name: food.name,
+        category: food.category || "Veg",
+        spiceLevel: food.spiceLevel || "Medium",
+        price: food.price,
+      });
+
+      food.aiDescription = aiData.description;
+      food.aiTags = aiData.tags;
+      food.aiAllergens = aiData.allergens;
+      food.aiServes = aiData.serves;
+      food.aiBestFor = aiData.bestFor;
+
+      await food.save();
+
+      updated++;
+
+      // Wait 2 seconds to avoid Groq rate limits
+      await new Promise((resolve) => setTimeout(resolve, 2000));
+
+    } catch (err) {
+      skipped++;
+      console.log(`Skipped ${food.name}: ${err.message}`);
+
+      // If Groq rate limits, wait a bit longer
+      if (err.response?.status === 429) {
+        console.log("Rate limited. Waiting 10 seconds...");
+        await new Promise((resolve) => setTimeout(resolve, 10000));
+      }
+    }
+  }
+
+  res.status(200).json({
+    success: true,
+    updated,
+    skipped,
+    message: `${updated} food items updated successfully`,
+  });
+});

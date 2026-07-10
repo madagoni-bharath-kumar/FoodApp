@@ -21,6 +21,11 @@ router.post("/generate-food-ai/:foodId", (req, res, next) => {
   next();
 }, aiController.generateAndSaveFoodAI);
 
+router.post(
+  "/generate-all-food-ai",
+  aiController.generateAllFoodAI
+);
+
 //analyzer
 router.put("/admin/restaurants/:id/analyze", aiController.analyzeRestaurantReviews)
 
