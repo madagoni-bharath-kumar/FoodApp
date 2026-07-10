@@ -11,8 +11,8 @@ import {
   updateRequest,
   updateSuccess,
   updateFail,
-  updateReset,
-  clearErrors,
+  // updateReset,
+  // clearErrors,
 } from "../slices/userSlice";
 
 // LOGIN
@@ -27,6 +27,7 @@ export const login = (email, password) => async (dispatch) => {
     dispatch(loginSuccess(data.data.user));
   } catch (error) {
     dispatch(loginFail("login Failed "));
+    console.log("Error " , error)
   }
 };
 

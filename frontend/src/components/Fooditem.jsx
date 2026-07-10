@@ -88,7 +88,32 @@ const Fooditem = ({ fooditem, restaurant }) => {
         <div className="card-body d-flex flex-column">
           <h5 className="card-title">{fooditem.name}</h5>
 
-          <p className="fooditem_des">{fooditem.description}</p>
+          <p className="fooditem_des">
+            {fooditem.aiDescription || fooditem.description}
+          </p>
+
+          {/* AI Tags */}
+          {fooditem.aiTags?.length > 0 && (
+            <div className="mb-2">
+              {fooditem.aiTags.map((tag, index) => (
+                <span
+                  key={index}
+                  className="badge bg-success me-1"
+                  style={{ marginRight: "5px" }}
+                >
+                  #{tag}
+                </span>
+              ))}
+            </div>
+          )}
+
+
+          {/* AI Best For */}
+          {fooditem.aiBestFor?.length > 0 && (
+            <p style={{ fontSize: "13px", color: "#666" }}>
+              🍽 Best For: {fooditem.aiBestFor.join(", ")}
+            </p>
+          )}
 
           <p className="card-text">
             <FontAwesomeIcon icon={faIndianRupeeSign} size="xs" />

@@ -9,7 +9,7 @@
     "prod": "SET NODE_ENV=PRODUCTION& nodemon backend/server",
     "seeder": "node utils/seeder.js"
   },
-  "author": "Richa",
+  "author": "Bharath",
   "license": "ISC",
   "dependencies": {
     "axios": "^1.13.6",
